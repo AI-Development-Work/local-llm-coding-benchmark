@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local LLM coding benchmark</title>
+<meta name="author" content="Dr. Brian K. Hudes">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<meta name="claude:search" content="A results table of 40 runs of 25 open-weight language models run locally on workstation GPUs against the Aider polyglot coding benchmark of 225 exercises. Readers can filter by GPU count, hide older-settings runs, and sort by any column; each row shows exercises solved, first-try solves, mean tries and seconds to a correct answer, with bars for the solve count. Styled like a newspaper data page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk, plain and exact.
+   IDEA: a league table from the sports-and-data pages.
+   PICTURE: the table itself, a bar of exercises solved in every row.
+   COLOUR and TYPE: white, ink, one red tab, slate bars; Source Serif 4 head, Inter body.
+   LAYOUT: red tab, headline full width, filters, table, notes under a rule. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5a6670,#9aa8b2);--rule:light-dark(#d9dee2,#2a3a44);--panel:light-dark(#e3ecf0,#182630);--red:#e3120b;--bar:light-dark(#2e6f8e,#5aa3c4);--bar2:light-dark(#c4d6df,#2b4554)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:14px}
+h1{font:600 clamp(28px,4.2vw,46px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance;max-width:30ch}
+.credit{font-size:13px;color:var(--mute);margin:0 0 16px}.credit a{color:var(--ink)}
+.dek{color:var(--mute);max-width:70ch;margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:22px}
+.kpis div{padding:12px 14px 12px 0}.kpis b{display:block;font:600 clamp(26px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif}.kpis span{font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:20px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar button:focus-visible,th button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.bar small{color:var(--mute);margin-left:auto;font-size:13px}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:right;font-weight:600;font-size:12.5px;color:var(--mute);padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom;white-space:nowrap}
+th button{all:unset;cursor:pointer}th[aria-sort] button::after{content:" ▾"}th[aria-sort=ascending] button::after{content:" ▴"}
+th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}
+td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+td.m{font-weight:600}td.r{color:var(--mute);width:2.2em}
+.sv{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.sv i{display:block;height:10px;width:120px;background:var(--bar2);position:relative}.sv i em{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+tr.top td{background:var(--panel)}
+tr.old td{color:var(--mute)}
+sup{color:var(--red);font-weight:600}sup.o{color:var(--mute)}
+.nt{display:block;font-size:12px;color:var(--mute)}
+.notes{border-top:1px solid var(--rule);margin-top:22px;padding-top:14px;font-size:14px;color:var(--mute);max-width:80ch}
+.notes p{margin:0 0 8px}.notes b{color:var(--ink)}
+.stamp{font-weight:600;color:var(--ink)}
+@media(max-width:600px){.sv i{width:56px}td,th{padding:6px 5px}.bar small{margin-left:0;width:100%}}
+</style></head><body>
+<div class="band">
+<span class="tab">Local AI coding</span>
+<h1 id="hl"></h1>
+<p class="credit">© 2026 Dr. Brian K. Hudes · Licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a></p>
+<p class="dek" id="dek">Aider polyglot benchmark: all 225 exercises in six languages, up to 10 tries per exercise, diff edit format, thinking turned off where the model allows it. Every model ran on local workstation GPUs (NVIDIA RTX PRO 6000 Blackwell, 96 GB each), 1 to 4 cards. December 2026.</p>
+<div class="kpis" id="kpis"></div>
+<div class="bar" role="group" aria-label="Filter by GPU count">
+<button data-g="0" aria-pressed="true">All</button><button data-g="1" aria-pressed="false">1 GPU</button><button data-g="2" aria-pressed="false">2 GPUs</button><button data-g="4" aria-pressed="false">4 GPUs</button>
+<button id="hide" aria-pressed="false">Hide older runs</button>
+<small id="cnt"></small></div>
+<div class="scroll"><table id="t"><thead><tr>
+<th>#</th><th><button data-k="m">Model</button></th><th>Quant</th><th>Engine</th>
+<th><button data-k="g">GPUs</button></th>
+<th aria-sort="descending"><button data-k="s">Solved / 225</button></th>
+<th><button data-k="t1">1st try</button></th>
+<th><button data-k="mt" data-asc="1">Mean tries</button></th>
+<th><button data-k="md" data-asc="1">Median s</button></th>
+<th><button data-k="mn" data-asc="1">Mean s</button></th>
+<th>Date</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="notes">
+<p><b>How to read it.</b> Solved: exercises passed within 10 tries. 1st try: passed on the first attempt. Mean tries: average attempts per solved exercise. Median and mean s: wall-clock seconds to a correct answer. Click a column to sort.</p>
+<p><sup>T</sup> Thinking could not be turned off for this model (lowest reasoning setting used), which gives it an edge over the thinking-off runs. <sup>P</sup> Hardware speed was reduced for part or all of the run, so its times are not comparable with the other rows. <sup>E</sup> Most failures were malformed diff edits rather than wrong code.</p>
+<p><sup class="o">O</sup> Older settings (Nov 2026): earlier harness version and temperature 0; GPU count not always recorded.</p>
+<p>Speed is not comparable across GPU counts or engines. Models are as released by their makers, run with each maker's recommended sampling settings (runs before 7 Dec used temperature 0). Single-model results only.</p>
+</div>
+<div class="notes">
+<p><b>How to cite.</b> Hudes, B. K. (2026). Local LLM coding benchmark: Aider polyglot, 225 exercises. Version of 9 Dec 2026.</p>
+<p class="stamp">Results as of 9 Dec 2026, v2</p>
+</div></div>
+<script>
+{
+const R=[{"m": "GLM-5.3-Flash", "q": "NVFP4", "e": "SGLang", "g": 4, "f": "T", "s": 222, "p": 98.7, "t1": 53, "mt": 2.52, "md": 20.2, "mn": 56.4, "d": "2026-12-05"}, {"m": "Qwen3.5-397B-A17B", "q": "NVFP4", "e": "vLLM", "g": 4, "f": "", "s": 219, "p": 97.3, "t1": 130, "mt": 1.69, "md": 17.9, "mn": 39.5, "d": "2026-12-05"}, {"m": "Qwen3.5-397B-A17B", "q": "Q4_K_M", "e": "llama.cpp", "g": 4, "f": "", "s": 217, "p": 96.4, "t1": 128, "mt": 1.67, "md": 66.2, "mn": 120.4, "d": "2026-12-07"}, {"m": "Qwen3.5-397B-A17B", "q": "NVFP4", "e": "SGLang", "g": 4, "f": "", "s": 217, "p": 96.4, "t1": 126, "mt": 1.69, "md": 21.2, "mn": 41.4, "d": "2026-12-08"}, {"m": "DeepSeek-V4", "q": "IQ2_XXS", "e": "Basalt", "g": 4, "f": "", "s": 215, "p": 95.6, "t1": 64, "mt": 2.38, "md": 76.3, "mn": 119.6, "d": "2026-12-07"}, {"m": "Reflection Beam 1.0", "q": "NVFP4", "e": "vLLM", "g": 4, "f": "T", "s": 211, "p": 93.8, "t1": 49, "mt": 2.55, "md": 38.9, "mn": 56.0, "d": "2026-12-08"}, {"m": "Qwen3.8-Flash-Next", "q": "NVFP4", "e": "SGLang", "g": 1, "f": "", "s": 209, "p": 92.9, "t1": 74, "mt": 2.11, "md": 33.6, "mn": 59.1, "d": "2026-12-07"}, {"m": "Hy3", "q": "NVFP4/FP8", "e": "vLLM", "g": 4, "f": "", "s": 209, "p": 92.9, "t1": 62, "mt": 2.2, "md": 40.4, "mn": 71.0, "d": "2026-12-07"}, {"m": "GLM-5.3-Flash", "q": "IQ2_XXS", "e": "Maya", "g": null, "f": "", "s": 209, "p": 92.9, "t1": 39, "mt": 2.89, "md": 26.8, "mn": 41.4, "d": "2026-12-05"}, {"m": "DeepSeek-V4", "q": "NVFP4", "e": "Basalt", "g": null, "f": "", "s": 208, "p": 92.4, "t1": 91, "mt": 2.0, "md": 52.1, "mn": 82.6, "d": "2026-12-05"}, {"m": "Qwen3.8-Flash-Next", "q": "NVFP4", "e": "vLLM", "g": 2, "f": "", "s": 205, "p": 91.1, "t1": 85, "mt": 1.91, "md": 21.5, "mn": 37.2, "d": "2026-12-07"}, {"m": "Qwen3.5-122B-A10B", "q": "NVFP4", "e": "vLLM", "g": 2, "f": "", "s": 204, "p": 90.7, "t1": 97, "mt": 1.89, "md": 18.9, "mn": 116.4, "d": "2026-12-06"}, {"m": "Ornith-1.5-122B", "q": "FP8", "e": "vLLM", "g": 2, "f": "", "s": 204, "p": 90.7, "t1": 57, "mt": 2.41, "md": 28.5, "mn": 57.0, "d": "2026-12-07"}, {"m": "MiniMax-M3", "q": "\u2014", "e": "vLLM", "g": 4, "f": "", "s": 204, "p": 90.7, "t1": 40, "mt": 2.77, "md": 32.0, "mn": 96.4, "d": "2026-12-06"}, {"m": "Qwen3.6-27B (dense)", "q": "BF16", "e": "vLLM", "g": 1, "f": "", "s": 203, "p": 90.2, "t1": 64, "mt": 2.22, "md": 94.2, "mn": 159.4, "d": "2026-12-07"}, {"m": "gpt-oss-120b", "q": "MXFP4", "e": "vLLM", "g": 1, "f": "T", "s": 197, "p": 87.6, "t1": 37, "mt": 2.62, "md": 47.9, "mn": 68.4, "d": "2026-12-06"}, {"m": "MiMo-V2.6-Flash", "q": "FP8", "e": "vLLM", "g": 4, "f": "", "s": 190, "p": 84.4, "t1": 22, "mt": 3.11, "md": 41.8, "mn": 68.8, "d": "2026-12-09"}, {"m": "Qwen3.8-27B", "q": "BF16", "e": "vLLM", "g": 1, "f": "", "s": 189, "p": 84.0, "t1": 32, "mt": 2.65, "md": 144.0, "mn": 282.7, "d": "2026-12-06"}, {"m": "Qwen3.8-27B-Turbo", "q": "\u2014", "e": "vLLM", "g": 1, "f": "", "s": 188, "p": 83.6, "t1": 50, "mt": 2.34, "md": 74.8, "mn": 104.1, "d": "2026-12-06"}, {"m": "Qwen3.8-27B", "q": "NVFP4", "e": "vLLM", "g": 1, "f": "", "s": 186, "p": 82.7, "t1": 30, "mt": 2.73, "md": 58.5, "mn": 96.6, "d": "2026-12-06"}, {"m": "Qwen3.8-27B", "q": "FP8", "e": "vLLM", "g": 1, "f": "", "s": 184, "p": 81.8, "t1": 38, "mt": 2.59, "md": 104.3, "mn": 192.4, "d": "2026-12-06"}, {"m": "Laguna-S-2.1", "q": "FP8", "e": "vLLM", "g": 2, "f": "", "s": 182, "p": 80.9, "t1": 27, "mt": 3.09, "md": 38.7, "mn": 82.1, "d": "2026-12-08"}, {"m": "Laguna-S-2.1", "q": "NVFP4", "e": "vLLM", "g": 2, "f": "", "s": 175, "p": 77.8, "t1": 34, "mt": 2.97, "md": 39.9, "mn": 79.0, "d": "2026-12-07"}, {"m": "Qwen4-35B", "q": "FP8", "e": "vLLM", "g": 1, "f": "P", "s": 174, "p": 77.3, "t1": 16, "mt": 3.66, "md": 25.8, "mn": 34.7, "d": "2026-12-06"}, {"m": "Qwen3-235B-Instruct", "q": "NVFP4", "e": "vLLM", "g": 2, "f": "", "s": 171, "p": 76.0, "t1": 48, "mt": 2.35, "md": 53.9, "mn": 75.6, "d": "2026-12-06"}, {"m": "Qwen3.5-35B", "q": "FP8", "e": "vLLM", "g": 1, "f": "", "s": 170, "p": 75.6, "t1": 76, "mt": 1.91, "md": 11.7, "mn": 43.7, "d": "2026-12-06"}, {"m": "Qwen3-Coder-Next", "q": "FP8", "e": "vLLM", "g": 2, "f": "", "s": 168, "p": 74.7, "t1": 79, "mt": 1.76, "md": 20.1, "mn": 59.2, "d": "2026-12-06"}, {"m": "Devstral-2-123B", "q": "\u2014", "e": "vLLM", "g": 2, "f": "P", "s": 150, "p": 66.7, "t1": 22, "mt": 3.06, "md": 159.0, "mn": 223.9, "d": "2026-12-06"}, {"m": "Devstral-Small-2-24B", "q": "\u2014", "e": "vLLM", "g": 1, "f": "", "s": 92, "p": 40.9, "t1": 6, "mt": 3.78, "md": 57.3, "mn": 98.3, "d": "2026-12-06"}, {"m": "Mistral-Small-4", "q": "\u2014", "e": "vLLM", "g": 1, "f": "", "s": 78, "p": 34.7, "t1": 5, "mt": 3.78, "md": 30.5, "mn": 40.6, "d": "2026-12-06"}, {"m": "Llama-4-Scout-17B-16E", "q": "W4A16", "e": "vLLM", "g": 1, "f": "E", "s": 39, "p": 17.3, "t1": 5, "mt": 3.95, "md": 68.2, "mn": 89.7, "d": "2026-12-06"}, {"m": "DeepSeek", "q": "\u2014", "e": "Maya", "g": 1, "f": "", "s": 207, "p": 92.0, "t1": 81, "mt": 1.96, "md": 97.8, "mn": 170.5, "d": "2026-11-19", "o": true, "n": "1 GPU + RAM"}, {"m": "DeepSeek", "q": "\u2014", "e": "Maya", "g": 2, "f": "", "s": 207, "p": 92.0, "t1": 76, "mt": 2.12, "md": 46.7, "mn": 82.3, "d": "2026-11-21", "o": true}, {"m": "Qwen3.8-27B", "q": "FP8", "e": "\u2014", "g": null, "f": "", "s": 190, "p": 84.4, "t1": 42, "mt": 2.64, "md": 68.0, "mn": 144.4, "d": "2026-11-19", "o": true}, {"m": "Qwen3.8-Flash-Next", "q": "Q8", "e": "Strata", "g": null, "f": "", "s": 202, "p": 89.8, "t1": 78, "mt": 1.92, "md": 13.1, "mn": 23.8, "d": "2026-11-22", "o": true}, {"m": "Qwen3.8-Flash-Next", "q": "\u2014", "e": "Basalt", "g": null, "f": "", "s": 204, "p": 90.7, "t1": 86, "mt": 1.81, "md": 13.6, "mn": 23.0, "d": "2026-11-22", "o": true}, {"m": "Qwen3.8-Flash-Next", "q": "NVFP4", "e": "vLLM", "g": null, "f": "", "s": 201, "p": 89.3, "t1": 81, "mt": 1.89, "md": 22.4, "mn": 39.4, "d": "2026-11-23", "o": true}, {"m": "Qwen3.8-Flash-Next", "q": "IQ2_XS", "e": "Maya", "g": null, "f": "", "s": 205, "p": 91.1, "t1": 78, "mt": 1.93, "md": 71.9, "mn": 116.0, "d": "2026-11-24", "o": true}, {"m": "GLM-5.3", "q": "IQ3_XXS", "e": "Maya", "g": 4, "f": "", "s": 208, "p": 92.4, "t1": 42, "mt": 2.49, "md": 102.0, "mn": 175.4, "d": "2026-12-09"}, {"m": "GLM-5.3-Flash", "q": "Q6_K_XL", "e": "Maya", "g": 4, "f": "", "s": 215, "p": 95.6, "t1": 54, "mt": 2.6, "md": 39.1, "mn": 72.1, "d": "2026-12-09"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let g=0,k='s',asc=false,hideOld=false;
+const models=new Set(R.map(r=>r.m)).size, runs=R.length, older=R.filter(r=>r.o).length;
+document.getElementById('hl').textContent=`${models} open models, ${runs} runs, one coding test, all on local GPUs`;
+document.getElementById('dek').insertAdjacentText('beforeend',` This page lists ${runs} runs of ${models} models, ${older} of them on older settings.`);
+const C=R.filter(r=>!r.o);
+const best=[...C].sort((a,b)=>b.s-a.s||b.t1-a.t1)[0];
+const one=C.filter(r=>r.g===1).sort((a,b)=>b.s-a.s)[0];
+const fast=C.filter(r=>r.s>=200).sort((a,b)=>a.md-b.md)[0];
+const off=C.filter(r=>r.f!=='T').sort((a,b)=>b.s-a.s)[0];
+const gpus=r=>r.g==null?'GPU count not recorded':r.g+' GPU'+(r.g>1?'s':'');
+document.getElementById('kpis').innerHTML=[
+ [best.s+' / 225','Most solved: '+best.m+(best.f==='T'?' (thinking on)':'')],
+ [off.s+' / 225','Best with thinking off: '+off.m],
+ [one.s+' / 225','Best on 1 GPU: '+one.m],
+ [fast.md.toFixed(1)+' s','Fastest median of the 200+ club: '+fast.m+', '+gpus(fast)]
+].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+function draw(){
+ const rs=R.filter(r=>(!g||r.g===g)&&!(hideOld&&r.o)).sort((a,b)=>{const x=a[k],y=b[k];const c=typeof x==='string'?x.localeCompare(y):((x??99)-(y??99));return (asc?c:-c)||b.s-a.s});
+ document.getElementById('cnt').textContent=rs.length+' runs shown';
+ document.getElementById('tb').innerHTML=rs.map((r,i)=>`<tr class="${[r===best?'top':'',r.o?'old':''].join(' ').trim()}"><td class="r">${i+1}</td><td class="m">${esc(r.m)}${r.o?'<sup class="o" title="Older settings (Nov 2026)">O</sup>':''}${r.f?`<sup>${r.f}</sup>`:''}</td><td>${esc(r.q)}</td><td>${esc(r.e)}</td><td>${r.g??'—'}${r.n?`<span class="nt">${esc(r.n)}</span>`:''}</td><td><span class="sv"><span>${r.s} <span style="color:var(--mute)">(${r.p.toFixed(1)}%)</span></span><i><em style="width:${(r.s/225*100).toFixed(1)}%"></em></i></span></td><td>${r.t1}</td><td>${r.mt.toFixed(2)}</td><td>${r.md.toFixed(1)}</td><td>${r.mn.toFixed(1)}</td><td>${esc(r.d.slice(5))}</td></tr>`).join('');
+ document.querySelectorAll('th').forEach(th=>{const b=th.querySelector('button');if(b&&b.dataset.k===k)th.setAttribute('aria-sort',asc?'ascending':'descending');else th.removeAttribute('aria-sort')});
+}
+document.querySelectorAll('.bar button[data-g]').forEach(b=>b.addEventListener('click',()=>{g=+b.dataset.g;document.querySelectorAll('.bar button[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+document.getElementById('hide').addEventListener('click',e=>{hideOld=!hideOld;e.currentTarget.setAttribute('aria-pressed',String(hideOld));draw()});
+document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{if(k===b.dataset.k)asc=!asc;else{k=b.dataset.k;asc=!!b.dataset.asc}draw()}));
+draw();
+}
+</script></body></html>
