@@ -1,0 +1,334 @@
+{
+ "tts": [
+  {
+   "run": "DeepSeek-V4.1-Flash thinking OFF \u2014 retry run (up to 10 tries; separate run)",
+   "b2": "72.0%",
+   "fin": "92.0%",
+   "med": "1.6 min",
+   "w5": "78.7%",
+   "w10": "89.8%",
+   "w30": "91.6%",
+   "src": "RESULTS.md:47"
+  },
+  {
+   "run": "Qwen3.8-Flash-Next Q8_0 on Strata, thinking OFF \u2014 retry run (up to 10 tries; separate run)",
+   "b2": "73.8%",
+   "fin": "89.8%",
+   "med": "0.2 min",
+   "w5": "89.8%",
+   "w10": "89.8%",
+   "w30": "89.8%",
+   "src": "RESULTS.md:48"
+  },
+  {
+   "run": "Qwen3.8-Flash-Next Q8_0 on Basalt, thinking OFF \u2014 retry run (up to 10 tries; separate run)",
+   "b2": "75.1%",
+   "fin": "90.7%",
+   "med": "0.2 min",
+   "w5": "90.7%",
+   "w10": "90.7%",
+   "w30": "90.7%",
+   "src": "RESULTS.md:49"
+  },
+  {
+   "run": "Qwen3.8-27B FP8 thinking OFF \u2014 retry run (up to 10 tries; separate run)",
+   "b2": "48.0%",
+   "fin": "84.4%",
+   "med": "1.1 min",
+   "w5": "74.7%",
+   "w10": "82.7%",
+   "w30": "84.4%",
+   "src": "RESULTS.md:50"
+  },
+  {
+   "run": "DeepSeek-V4.1-Flash thinking ON, 2 tries",
+   "b2": "85.8%",
+   "fin": "85.8%",
+   "med": "8.8 min",
+   "w5": "30.2%",
+   "w10": "45.8%",
+   "w30": "73.8%",
+   "src": "RESULTS.md:51"
+  },
+  {
+   "run": "Qwen3.5-397B-A17B Q4_K_M thinking OFF, 2 tries",
+   "b2": "84.4%",
+   "fin": "84.4%",
+   "med": "6.2 min",
+   "w5": "33.8%",
+   "w10": "63.6%",
+   "w30": "79.1%",
+   "src": "RESULTS.md:52"
+  },
+  {
+   "run": "Qwen3.8-27B BF16 thinking ON, 2 tries",
+   "b2": "75.1%",
+   "fin": "75.1%",
+   "med": "7.3 min",
+   "w5": "27.1%",
+   "w10": "45.3%",
+   "w30": "68.4%",
+   "src": "RESULTS.md:53"
+  },
+  {
+   "run": "Qwen3.8-27B NVFP4 thinking ON, 2 tries",
+   "b2": "71.1%",
+   "fin": "71.1%",
+   "med": "3.3 min",
+   "w5": "42.7%",
+   "w10": "63.6%",
+   "w30": "68.9%",
+   "src": "RESULTS.md:54"
+  },
+  {
+   "run": "Qwen3.8-27B FP8 thinking ON, 2 tries",
+   "b2": "69.3%",
+   "fin": "69.3%",
+   "med": "4.0 min",
+   "w5": "39.1%",
+   "w10": "53.3%",
+   "w30": "68.9%",
+   "src": "RESULTS.md:55"
+  },
+  {
+   "run": "DeepSeek-V4.1-Flash thinking OFF \u2014 standard benchmark run (2 tries)",
+   "b2": "68.0%",
+   "fin": "68.0%",
+   "med": "1.7 min",
+   "w5": "61.3%",
+   "w10": "67.1%",
+   "w30": "68.0%",
+   "src": "RESULTS.md:56"
+  },
+  {
+   "run": "Qwen3-235B-A22B-Instruct-2507 NVFP4, 2 tries",
+   "b2": "53.8%",
+   "fin": "53.8%",
+   "med": "0.7 min",
+   "w5": "53.3%",
+   "w10": "53.8%",
+   "w30": "53.8%",
+   "src": "RESULTS.md:57"
+  },
+  {
+   "run": "gpt-oss-120b, 2 tries",
+   "b2": "53.3%",
+   "fin": "53.3%",
+   "med": "0.7 min",
+   "w5": "52.4%",
+   "w10": "52.9%",
+   "w30": "53.3%",
+   "src": "RESULTS.md:58"
+  },
+  {
+   "run": "Qwen3.8-27B FP8 thinking OFF \u2014 standard benchmark run (2 tries)",
+   "b2": "50.7%",
+   "fin": "50.7%",
+   "med": "0.8 min",
+   "w5": "48.4%",
+   "w10": "50.7%",
+   "w30": "50.7%",
+   "src": "RESULTS.md:59"
+  },
+  {
+   "run": "Qwen3.8-27B NVFP4 thinking OFF, 2 tries",
+   "b2": "42.7%",
+   "fin": "42.7%",
+   "med": "0.5 min",
+   "w5": "42.2%",
+   "w10": "42.7%",
+   "w30": "42.7%",
+   "src": "RESULTS.md:60"
+  },
+  {
+   "run": "Qwen3.8-27B BF16 thinking OFF, 2 tries",
+   "b2": "50.2%",
+   "fin": "50.2%",
+   "med": "1.3 min",
+   "w5": "43.1%",
+   "w10": "48.4%",
+   "w30": "50.2%",
+   "src": "RESULTS.md:61"
+  },
+  {
+   "run": "Mistral Small 4 119B NVFP4, 2 tries",
+   "b2": "15.1%",
+   "fin": "15.1%",
+   "med": "0.2 min",
+   "w5": "15.1%",
+   "w10": "15.1%",
+   "w30": "15.1%",
+   "src": "RESULTS.md:62"
+  },
+  {
+   "run": "Devstral Small 2 24B, 2 tries",
+   "b2": "13.8%",
+   "fin": "13.8%",
+   "med": "0.4 min",
+   "w5": "13.8%",
+   "w10": "13.8%",
+   "w30": "13.8%",
+   "src": "RESULTS.md:63"
+  }
+ ],
+ "engines": [
+  {
+   "name": "llama.cpp",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "what": "The general-purpose GGUF engine; CPU+GPU, every quant format",
+   "models": "Almost all",
+   "strength": "Runs anything; MoE expert offload (`--n-cpu-moe`) lets models larger than VRAM run at all",
+   "limit": "Offloads whole layers' experts, not the hot ones; slow when experts live in RAM (Qwen3.5-397B: ~18 tok/s, GPUs ~10% busy)",
+   "src": "ENGINES.md:9",
+   "ed": []
+  },
+  {
+   "name": "vLLM",
+   "url": "https://github.com/vllm-project/vllm",
+   "what": "High-throughput production server",
+   "models": "Most HF checkpoints; FP8/NVFP4 on Blackwell",
+   "strength": "Fastest when the whole model fits in VRAM; batching, prefix caching",
+   "limit": "Needs the model fully in VRAM; new architectures need dedicated images (Qwen3.8-Flash-Next: `vllm/vllm-openai:qwen38-flash-next`)",
+   "src": "ENGINES.md:10",
+   "ed": []
+  },
+  {
+   "name": "SGLang",
+   "url": "https://github.com/sgl-project/sglang",
+   "what": "High-throughput server, strong on structured/agentic workloads",
+   "models": "Most HF checkpoints",
+   "strength": "Day-0 support for new models",
+   "limit": "Same VRAM constraint as vLLM",
+   "src": "ENGINES.md:11",
+   "ed": [
+    "limit"
+   ]
+  },
+  {
+   "name": "Project Maya",
+   "url": "https://github.com/mw00/project-maya",
+   "what": "Engine for very large MoE models on a few GPUs",
+   "models": "DeepSeek, GLM, MiniMax, Qwen3.8-Flash-Next",
+   "strength": "Expert placement by available VRAM; fair scheduling across parallel requests; per-request context",
+   "limit": "Ran 2-bit DeepSeek fully on 2 GPUs at ~72 tok/s (single request)",
+   "src": "ENGINES.md:12",
+   "ed": [
+    "limit"
+   ]
+  },
+  {
+   "name": "Strata",
+   "url": "https://github.com/Niko1221/Strata",
+   "what": "Single-model engine for Qwen3.8-Flash-Next, built on llama.cpp/ggml",
+   "models": "Qwen3.8-Flash-Next only",
+   "strength": "Hot experts in VRAM, cold in RAM/SSD, CPU computes missing experts in parallel; MTP speculative decoding; one-click install",
+   "limit": "One model; tuned for 12\u201324 GB consumer GPUs",
+   "src": "ENGINES.md:13",
+   "ed": []
+  },
+  {
+   "name": "Basalt",
+   "url": "https://github.com/jesdga95/basalt",
+   "what": "Strata fork tuned for NVIDIA Blackwell",
+   "models": "Qwen3.8-Flash-Next only",
+   "strength": "Blackwell (sm_120) kernels, second GPU as a peer expert tier, single-file `.basalt` packs; author reports 2.6\u00d7 Strata on a 5090 + 5060 Ti",
+   "limit": "One model; context shared across parallel slots",
+   "src": "ENGINES.md:14",
+   "ed": [
+    "limit"
+   ]
+  }
+ ],
+ "learned": [
+  {
+   "t": "The same 2-bit DeepSeek model, thinking off, up to 10 tries: 88.4% of exercises solved within 5 minutes on 2 GPUs against 78.7% on 1 GPU plus system RAM.",
+   "chk": [
+    [
+     "RESULTS.md",
+     85,
+     "88.4% solved within 5 min"
+    ],
+    [
+     "RESULTS.md",
+     85,
+     "78.7%"
+    ]
+   ]
+  },
+  {
+   "t": "Qwen3.5-397B-A17B Q4_K_M with 18 layers' experts in system RAM decoded at about 18.5 tokens/s for one request (GPUs about 10% utilized).",
+   "chk": [
+    [
+     "RESULTS.md",
+     73,
+     "~18.5 tok/s decode"
+    ],
+    [
+     "RESULTS.md",
+     75,
+     "GPUs ~10% utilized"
+    ]
+   ]
+  },
+  {
+   "t": "Quantization: 2-bit DeepSeek scored 69.3% in two tries on 2 GPUs. Qwen3.8-27B, thinking off, scored 50.7% at FP8 and 42.7% at NVFP4 (about 8 points lower).",
+   "chk": [
+    [
+     "RESULTS.md",
+     88,
+     "69.3%"
+    ],
+    [
+     "RESULTS.md",
+     59,
+     "50.7%"
+    ],
+    [
+     "RESULTS.md",
+     60,
+     "42.7%"
+    ]
+   ]
+  },
+  {
+   "t": "Time to a correct solution: DeepSeek 2-bit with thinking off solved 78.7% within 5 minutes (1 GPU plus RAM, up to 10 tries); with thinking on, 30.2% (2 tries).",
+   "chk": [
+    [
+     "RESULTS.md",
+     47,
+     "78.7%"
+    ],
+    [
+     "RESULTS.md",
+     51,
+     "30.2%"
+    ]
+   ]
+  },
+  {
+   "t": "Malformed edits cost accuracy: Qwen3-235B-A22B-Instruct-2507 NVFP4 had 62 malformed responses in its two-try run.",
+   "chk": [
+    [
+     "RESULTS.md",
+     15,
+     "62 malformed responses"
+    ]
+   ]
+  },
+  {
+   "t": "Same model, two engines (Qwen3.8-Flash-Next Q8_0, up to 10 tries, thinking off): Basalt 90.7% in 2h40m, Strata 89.8% in 3h24m.",
+   "chk": [
+    [
+     "RESULTS.md",
+     144,
+     "Strata 89.8% (2-try 73.8%) in 3h24m"
+    ],
+    [
+     "RESULTS.md",
+     144,
+     "Basalt 90.7% (75.1%) in 2h40m"
+    ]
+   ]
+  }
+ ]
+}
