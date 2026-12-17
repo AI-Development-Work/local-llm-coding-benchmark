@@ -151,6 +151,8 @@ What the runs show:
 
 Live page: https://ai-development-work.github.io/local-llm-coding-benchmark/
 
+Playbook: [Working in my repository: a playbook for coding models](docs/Frontier-LLM-Repository-Playbook.md), how I want coding models to work in a repository.
+
 The tables are generated from `rows.json` and `extras.json` by `tools/build_readme_table.py`; `tools/check_sources.py` checks every number against the archived repository's file and line.
 
 © 2026 Dr. Brian K. Hudes, licensed CC BY-NC 4.0 (see [LICENSE](LICENSE)).
